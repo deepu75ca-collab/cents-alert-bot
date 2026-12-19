@@ -1,5 +1,5 @@
 import os
-import time 
+import time
 import requests
 from bs4 import BeautifulSoup
 
@@ -19,9 +19,10 @@ def send_telegram_alert(message: str):
         "text": message,
         "parse_mode": "Markdown",
     }
-    for _ in range(12):  # Sends 12 notifications per open slot
+    for _ in range(3):  # Sends 3 quick alerts per open slot
         requests.post(api_url, data=payload, timeout=10)
         time.sleep(2)
+
 
 def check_availability():
     response = requests.get(URL, headers=HEADERS, timeout=15)
@@ -55,6 +56,7 @@ def check_availability():
                 f"*Seats:* {seats}\n"
                 f"*Deadline:* {deadline}\n"
                 f"*Status:* {state}\n\n"
+                f"⚡ Log in immediately to book before seats fill up.\n\n"
                 f"[Open CISIA Calendar]({URL})"
             )
             send_telegram_alert(msg)
