@@ -2,7 +2,7 @@ name: Check CEnT@HOME Dates
 
 on:
   schedule:
-    - cron: '*/5 * * * *' # Runs every 5 minutes (GitHub's minimum interval)
+  - cron: '*/5 * * * *' # Runs every 5 minutes (GitHub's minimum interval)
   workflow_dispatch: # Allows you to test it manually with a button
 
 jobs:
